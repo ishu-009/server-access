@@ -1,0 +1,85 @@
+body{
+    background:black;
+    color:#00ff00;
+    font-family: monospace;
+    overflow:hidden;
+}
+
+.container{
+    position:absolute;
+    top:30%;
+    left:32%;
+    font-size:22px;
+}
+
+/* Hide all text first */
+.container p{
+    opacity:0;
+}
+
+/* Show lines one by one */
+.container p:nth-child(1){
+    animation: show 1s forwards;
+    animation-delay: 1s;
+}
+.container p:nth-child(2){
+    animation: show 1s forwards;
+    animation-delay: 3s;
+}
+.container p:nth-child(3){
+    animation: show 1s forwards;
+    animation-delay: 5s;
+}
+.container p:nth-child(4){
+    animation: show 1s forwards;
+    animation-delay: 7s;
+}
+.container p:nth-child(5){
+    animation: show 1s forwards;
+    animation-delay: 9s;
+}
+
+/* Fade whole terminal */
+.container{
+    animation: hideTerminal 2s forwards;
+    animation-delay: 11s;
+}
+
+@keyframes show{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+@keyframes hideTerminal{
+    from{opacity:1;}
+    to{opacity:0;}
+}
+
+/* Joker appears after terminal */
+.joker{
+    position:absolute;
+    top:20%;
+    left:35%;
+    text-align:center;
+    opacity:0;
+    animation: showJoker 2s forwards;
+    animation-delay: 13s;
+}
+
+@keyframes showJoker{
+    from{opacity:0; transform:scale(0);}
+    to{opacity:1; transform:scale(1);}
+}
+
+.joker h1{
+    color:red;
+    animation: shake 0.4s infinite;
+}
+
+@keyframes shake{
+    0%{transform:translate(2px,2px);}
+    25%{transform:translate(-2px,-2px);}
+    50%{transform:translate(2px,-2px);}
+    75%{transform:translate(-2px,2px);}
+    100%{transform:translate(2px,2px);}
+}
